@@ -1,0 +1,1 @@
+(Get-Content server.properties) -replace '^(server-port|query\.port)=.*','$1=43353' | Set-Content server.properties -Encoding ascii; netsh advfirewall firewall add rule name="Minecraft 43353" dir=in action=allow protocol=TCP localport=43353; .\start.bat
